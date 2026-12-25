@@ -1,0 +1,10 @@
+databaseChangeLog:
+  - include:
+      file: changeset/create-patient.yml
+      relativeToChangelogFile: true
+  - include:
+      file: changeset/add-patient-archive.yml
+      relativeToChangelogFile: true
+  - include:
+      file: changeset/create-provider.yml
+      relativeToChangelogFile: true
