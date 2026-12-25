@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: add-patient-archive
+      author: saurabh-bhosale
+      changes:
+        - addColumn:
+            tableName: patients
+            columns:
+              - column:
+                  name: archive
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
