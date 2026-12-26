@@ -4,18 +4,16 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5437/helthify_db
     username: ehr
-    password: secret
-  jpa:
-    hibernate:
-      ddl-auto: validate
-    open-in-view: false
-  data:
-    web:
-      pageable:
-        max-page-size: 100
+    password: ${POSTGRES_PASSWORD}
 
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Who we trust. Must match "iss" in the token exactly.
+          issuer-uri: ${KEYCLOAK_BASE_URL:http://localhost:8092}/realms/helthify
+          # Where to download the public keys that check the signature.
+          jwk-set-uri: ${KEYCLOAK_BASE_URL:http://localhost:8092}/realms/helthify/protocol/openid-connect/certs
 server:
   port: 8081
 
-app:
-  version: v1

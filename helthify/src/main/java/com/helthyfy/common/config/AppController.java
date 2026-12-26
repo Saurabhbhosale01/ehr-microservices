@@ -12,7 +12,7 @@ public abstract class AppController {
     @Autowired
     private HttpServletRequest httpServletRequest;
 
-    @Value("${app.version}")
+    @Value("${app.version:v1}")
     private String version;
 
     protected ResponseEntity<Response> data(Object entity) {
