@@ -22,7 +22,11 @@ public enum ResponseCode {
     PROVIDER_ARCHIVED(HttpStatus.OK, "Provider archived successfully"),
     PROVIDER_NOT_FOUND(HttpStatus.NOT_FOUND, "Provider not found"),
     PROVIDER_EMAIL_ALREADY_EXISTS(HttpStatus.CONFLICT, "A provider with this email already exists"),
-    LICENSE_NUMBER_ALREADY_EXISTS(HttpStatus.CONFLICT, "A provider with this license number already exists");
+    LICENSE_NUMBER_ALREADY_EXISTS(HttpStatus.CONFLICT, "A provider with this license number already exists"),
+    PRACTICE_CREATED(HttpStatus.CREATED, "Practice created successfully"),
+    PRACTICE_FOUND(HttpStatus.OK, "Practice found successfully"),
+    PRACTICE_NOT_FOUND(HttpStatus.NOT_FOUND, "Practice not found"),
+    PRACTICE_NAME_ALREADY_EXISTS(HttpStatus.CONFLICT, "A practice with this name already exists");
 
     private final HttpStatus status;
     private final String message;
