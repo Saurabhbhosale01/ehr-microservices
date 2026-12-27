@@ -44,3 +44,23 @@ databaseChangeLog:
                   type: timestamp with time zone
                   constraints:
                     nullable: false
+
+  - changeSet:
+      id: add-practice-schema
+      author: saurabh-bhosale
+      changes:
+        - addColumn:
+            tableName: practices
+            columns:
+              - column:
+                  name: schema_name
+                  type: varchar(63)
+                  constraints:
+                    nullable: false
+                    unique: true
+                    uniqueConstraintName: uk_practices_schema_name
+              - column:
+                  name: status
+                  type: varchar(20)
+                  constraints:
+                    nullable: false

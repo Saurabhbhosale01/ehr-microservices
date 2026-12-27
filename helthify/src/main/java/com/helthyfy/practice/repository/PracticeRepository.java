@@ -9,5 +9,5 @@ public interface PracticeRepository extends JpaRepository<Practice, Long> {
 
     Optional<Practice> findByUuid(UUID uuid);
 
-    boolean existsByName(String name);
+    boolean existsBySchemaName(String schemaName);
 }
