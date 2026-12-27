@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - include:
+      file: create-patient.yml
+      relativeToChangelogFile: true
+  - include:
+      file: create-provider.yml
+      relativeToChangelogFile: true

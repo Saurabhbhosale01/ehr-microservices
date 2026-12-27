@@ -74,7 +74,7 @@ public class GlobalExceptionHandler extends AppController {
         if (cause != null && cause.contains("uk_providers_license_number")) {
             return error(ResponseCode.LICENSE_NUMBER_ALREADY_EXISTS);
         }
-        if (cause != null && cause.contains("uk_practices_name")) {
+        if (cause != null && (cause.contains("uk_practices_name") || cause.contains("uk_practices_schema_name"))) {
             return error(ResponseCode.PRACTICE_NAME_ALREADY_EXISTS);
         }
         throw ex;
