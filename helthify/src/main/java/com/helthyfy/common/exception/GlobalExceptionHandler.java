@@ -20,6 +20,12 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler extends AppController {
 
+    // Handles all our own errors. The ResponseCode holds the status and message.
+    @ExceptionHandler(HelthifyException.class)
+    public ResponseEntity<Response> handleHelthifyException(HelthifyException ex) {
+        return error(ex.getCode());
+    }
+
     @ExceptionHandler(PatientNotFoundException.class)
     public ResponseEntity<Response> handlePatientNotFound(PatientNotFoundException ex) {
         return error(ResponseCode.PATIENT_NOT_FOUND);
@@ -67,6 +73,9 @@ public class GlobalExceptionHandler extends AppController {
         }
         if (cause != null && cause.contains("uk_providers_license_number")) {
             return error(ResponseCode.LICENSE_NUMBER_ALREADY_EXISTS);
+        }
+        if (cause != null && cause.contains("uk_practices_name")) {
+            return error(ResponseCode.PRACTICE_NAME_ALREADY_EXISTS);
         }
         throw ex;
     }
