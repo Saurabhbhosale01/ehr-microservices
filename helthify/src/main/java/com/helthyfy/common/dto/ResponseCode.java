@@ -26,7 +26,9 @@ public enum ResponseCode {
     PRACTICE_CREATED(HttpStatus.CREATED, "Practice created successfully"),
     PRACTICE_FOUND(HttpStatus.OK, "Practice found successfully"),
     PRACTICE_NOT_FOUND(HttpStatus.NOT_FOUND, "Practice not found"),
-    PRACTICE_NAME_ALREADY_EXISTS(HttpStatus.CONFLICT, "A practice with this name already exists");
+    PRACTICE_NAME_ALREADY_EXISTS(HttpStatus.CONFLICT, "A practice with this name already exists"),
+    PRACTICE_NAME_INVALID(HttpStatus.BAD_REQUEST, "This practice name cannot be used"),
+    PRACTICE_SETUP_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "Practice setup failed");
 
     private final HttpStatus status;
     private final String message;
