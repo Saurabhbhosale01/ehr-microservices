@@ -35,6 +35,8 @@ public class SchemaService {
     public void createSchema(String schemaName) throws LiquibaseException {
         // The name goes straight into the SQL, so check it here too
         checkName(schemaName);
+
+        // Create the schema if it doesn't already exist, and ignore if it does
         jdbcTemplate.execute("CREATE SCHEMA IF NOT EXISTS " + schemaName);
 
         // Create the tables inside the new schema
