@@ -19,9 +19,9 @@ public class SchemaService {
     //immutable set for a tenant cannot overwrite or collide with core system schemas.
     private static final Set<String> RESERVED = Set.of("public", "master", "helthify", "information_schema");
 
-    private final JdbcTemplate jdbcTemplate;      // runs plain SQL
-    private final DataSource dataSource;          // gives database connections
-    private final ResourceLoader resourceLoader;  // finds files in src/main/resources
+    private final JdbcTemplate jdbcTemplate;      // runs plain SQL (Used to execute DDL)
+    private final DataSource dataSource;          // gives database connections (Passed to Liquibase so Liquibase knows which database instance to connect to)
+    private final ResourceLoader resourceLoader;  // finds files in src/main/resources (Passed to Liquibase so it can locate the .yaml changelog files inside your compiled JAR's resources folder.)
 
     // "City Clinic" -> "city_clinic"
     public String toSchemaName(String practiceName) {
