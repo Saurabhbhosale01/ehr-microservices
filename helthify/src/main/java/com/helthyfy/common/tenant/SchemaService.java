@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class SchemaService {
 
+    //immutable set for a tenant cannot overwrite or collide with core system schemas.
     private static final Set<String> RESERVED = Set.of("public", "master", "helthify", "information_schema");
 
     private final JdbcTemplate jdbcTemplate;      // runs plain SQL
