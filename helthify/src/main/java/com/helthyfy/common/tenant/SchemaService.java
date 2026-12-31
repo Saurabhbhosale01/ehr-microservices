@@ -44,7 +44,7 @@ public class SchemaService {
         liquibase.setDataSource(dataSource);            // which database
         liquibase.setResourceLoader(resourceLoader);    // how to find the files
         liquibase.setChangeLog("classpath:db/changelog/tenant/db.changelog-master.yaml");  // what to run
-        liquibase.setDefaultSchema(schemaName);         // where to create patients and providers
+        liquibase.setDefaultSchema(schemaName);         // where to create patients and providers and create a tables in schema
         liquibase.setLiquibaseSchema(schemaName);       // where to keep databasechangelog
         liquibase.afterPropertiesSet();                 // run it now
     }
