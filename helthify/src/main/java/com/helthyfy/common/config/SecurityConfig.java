@@ -18,7 +18,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
         httpSecurity
                 // CSRF attacks rely on cookies the browser sends by itself
-                // We use a token in the Authorization header, so it isn't needed(CSRF attack is not possible).
+                // We use a token in the Authorization header, so it isn't needed(CSRF attack is not possible so disabled it).
                 .csrf(AbstractHttpConfigurer::disable)
                 //needs logged-in user
                 .authorizeHttpRequests(auth -> auth
