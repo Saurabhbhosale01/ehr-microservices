@@ -14,6 +14,15 @@ spring:
           issuer-uri: ${KEYCLOAK_BASE_URL:http://localhost:8092}/realms/helthify
           # Where to download the public keys that check the signature.
           jwk-set-uri: ${KEYCLOAK_BASE_URL:http://localhost:8092}/realms/helthify/protocol/openid-connect/certs
+
+springdoc:
+  api-docs:
+    path: /api/helthify/api-docs
+  swagger-ui:
+    path: /api/helthify/swagger-ui.html
+    url: /api/helthify/api-docs
+
+
 server:
   port: 8085
 

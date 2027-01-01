@@ -22,6 +22,11 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 //needs logged-in user
                 .authorizeHttpRequests(auth -> auth
+                        // public: Swagger UI page, its static files, and the OpenAPI spec (paths set in application.yml)
+                        .requestMatchers(
+                                "/api/helthify/swagger-ui.html",
+                                "/api/helthify/swagger-ui/**",
+                                "/api/helthify/api-docs/**").permitAll()
                         .anyRequest().authenticated());
         httpSecurity
                 // Accept Keycloak JWTs sent as "Authorization: Bearer <token>"
