@@ -13,6 +13,13 @@ public class PracticeMapper {
                 practice.getName(),
                 practice.getEmail(),
                 practice.getPhone(),
+                practice.getAddressLine1(),
+                practice.getAddressLine2(),
+                practice.getCity(),
+                practice.getState(),
+                practice.getZipCode(),
+                practice.getCountry(),
+                practice.getStatus(),
                 practice.getCreatedAt(),
                 practice.getUpdatedAt());
     }
@@ -22,6 +29,12 @@ public class PracticeMapper {
                 .name(dto.name())
                 .email(dto.email())
                 .phone(dto.phone())
+                .addressLine1(dto.addressLine1())
+                .addressLine2(dto.addressLine2())
+                .city(dto.city())
+                .state(dto.state())
+                .zipCode(dto.zipCode())
+                .country(dto.country())
                 .build();
     }
 }

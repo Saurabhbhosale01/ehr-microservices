@@ -64,3 +64,29 @@ databaseChangeLog:
                   type: varchar(20)
                   constraints:
                     nullable: false
+
+  - changeSet:
+      id: add-practice-details
+      author: saurabh-bhosale
+      changes:
+        - addColumn:
+            tableName: practices
+            columns:
+              - column:
+                  name: address_line1
+                  type: varchar(255)
+              - column:
+                  name: address_line2
+                  type: varchar(255)
+              - column:
+                  name: city
+                  type: varchar(100)
+              - column:
+                  name: state
+                  type: varchar(100)
+              - column:
+                  name: zip_code
+                  type: varchar(20)
+              - column:
+                  name: country
+                  type: varchar(100)
