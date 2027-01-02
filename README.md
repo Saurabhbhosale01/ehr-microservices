@@ -192,3 +192,12 @@ Payment and notification will be separate services, not packages in `helthify`. 
 13. **S3 and Secrets Manager:** patient documents and receipts, and passwords and payment keys.
 14. **Monitoring:** tracing and metrics with OpenTelemetry and Grafana.
 15. **Lambda:** generate a PDF receipt when a payment completes.
+
+
+
+
+## Suggestions and contributions
+This is a learning project, so suggestions, corrections and contributions are welcome.
+
+- **Suggestion or bug:** open an issue on this repository.
+- **Code change:** fork the repository, create a branch, and open a pull request that explains what you changed and why.
