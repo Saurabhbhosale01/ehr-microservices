@@ -3,6 +3,7 @@ package com.helthyfy.practice.service.Impl;
 import com.helthyfy.common.dto.ResponseCode;
 import com.helthyfy.common.exception.HelthifyException;
 import com.helthyfy.common.tenant.SchemaService;
+import com.helthyfy.keycloak.RealmService;
 import com.helthyfy.practice.dto.PracticeDto;
 import com.helthyfy.practice.dto.PracticeStatus;
 import com.helthyfy.practice.entity.Practice;
@@ -24,6 +25,7 @@ public class PracticeServiceImpl implements PracticeService {
     private final PracticeRepository practiceRepository;
     private final PracticeMapper practiceMapper;
     private final SchemaService schemaService;
+    private final RealmService realmService;
 
     @Override
     public PracticeDto createPractice(PracticeDto practiceDto) {
@@ -38,7 +40,10 @@ public class PracticeServiceImpl implements PracticeService {
         practice = practiceRepository.save(practice);
 
         try {
+            // Create a separate database schema for the new practice to keep its data isolated from other practices.
             schemaService.createSchema(schemaName);
+            // Create a dedicated Keycloak realm for the practice to manage its users, clients, roles, and authentication independently.
+            realmService.createRealm(schemaName,practice.getName());
         } catch (Exception ex) {
             log.error("Setup failed for practice {}", schemaName, ex);
             practice.setStatus(PracticeStatus.FAILED);
