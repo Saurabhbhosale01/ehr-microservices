@@ -1,5 +1,6 @@
 package com.helthyfy.keycloak;
 
+import jakarta.ws.rs.NotFoundException;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.keycloak.admin.client.Keycloak;
@@ -16,7 +17,7 @@ import java.util.List;
 public class RealmService {
 
     private static final String APP_CLIENT_ID = "healthify-app";
-    private static final List<String> ROLES = List.of("SUPER_ADMIN","PRACTICE_ADMIN","FRONT_DESK","ADMIN", "PROVIDER", "PATIENT");
+    private static final List<String> ROLES = List.of("PRACTICE_ADMIN","FRONT_DESK", "PROVIDER", "PATIENT");
 
     private final Keycloak keycloak;    // the bean from KeycloakAdminConfig
 
@@ -24,6 +25,10 @@ public class RealmService {
     // Creates the realm with its client and roles in ONE call to Keycloak.
     // One call means it fully works or fully fails - no half-built realm.
     public void createRealm (String realmName, String displayName){
+        if (realmExists(realmName)) {
+            log.info("Realm {} already exists, skipping", realmName);
+            return;
+        }
         RealmRepresentation  realm = new RealmRepresentation();
         realm.setRealm(realmName);
         realm.setDisplayName(displayName);
@@ -51,7 +56,7 @@ public class RealmService {
             keycloak.realms().realm(realmName).toRepresentation();
             return true;
         }
-        catch (Exception e){
+        catch (NotFoundException e){
             return false;
         }
     }
