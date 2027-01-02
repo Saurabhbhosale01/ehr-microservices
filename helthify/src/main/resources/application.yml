@@ -15,6 +15,13 @@ spring:
           # Where to download the public keys that check the signature.
           jwk-set-uri: ${KEYCLOAK_BASE_URL:http://localhost:8092}/realms/helthify/protocol/openid-connect/certs
 
+keycloak:
+  admin:
+    server-url: ${KEYCLOAK_BASE_URL:http://localhost:8092}
+    realm: master
+    client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:healthify-app}
+    client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET} # added from environment variable
+
 springdoc:
   api-docs:
     path: /api/helthify/api-docs
@@ -22,12 +29,6 @@ springdoc:
     path: /api/helthify/swagger-ui.html
     url: /api/helthify/api-docs
 
-keycloak:
-  admin:
-    server-url: ${KEYCLOAK_BASE_URL:http://localhost:8092}
-    realm: master
-    client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:helthify-app}
-    client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET} //added in environment variable
 
 
 server:

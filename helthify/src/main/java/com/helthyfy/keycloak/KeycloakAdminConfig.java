@@ -11,7 +11,6 @@ import org.springframework.context.annotation.Configuration;
 @EnableConfigurationProperties(KeycloakAdminProperties.class)
 public class KeycloakAdminConfig {
 
-
     // One shared client for the whole app.
     // Create a Keycloak client that our backend can use
     // to perform administrative operations.
